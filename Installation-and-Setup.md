@@ -37,6 +37,8 @@ The mod launches ngspice as a subprocess for every simulation. On Windows the co
 
 If a simulation reports that ngspice could not be started, this is almost always a `PATH` problem — see [[Troubleshooting]].
 
+**On Linux with a Flatpak launcher** (Prism, etc.), the game runs sandboxed and can't see ngspice on your normal PATH — this needs a `flatpak override`, not a PATH change. See [[ngspice Not Found on Linux (Flatpak)]].
+
 ## Next steps
 
 - Build your first circuit: [[Getting Started]]

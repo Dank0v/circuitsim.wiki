@@ -40,3 +40,5 @@ Reads the installed LTspice's own model collection (auto-discovered under `%LOCA
 Any mode with a paths box accepts arbitrary library files — the mod hands them to ngspice with the chosen compatibility translation. Diode/transistor blocks reference models by name; see [[Basic Components]] and [[Transistors and IC Components]].
 
 > **Tip:** libraries are referenced by absolute path. Circuits copied between machines (like some [[Example World]] examples) need their paths updated to the local install.
+
+> **On Linux:** paths are case-sensitive (`OPAMP.LIB` ≠ `opamp.lib`), and a Flatpak launcher must be granted access to your library folder. See [[Library Paths on Linux (Flatpak)]].

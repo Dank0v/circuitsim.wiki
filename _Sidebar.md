@@ -5,6 +5,10 @@
 - [[Getting Started]]
 - [[Example World]]
 
+**Linux / Flatpak**
+- [[ngspice Not Found on Linux (Flatpak)]]
+- [[Library Paths on Linux (Flatpak)]]
+
 **Components**
 - [[Basic Components]]
 - [[Controlled Sources and Sim Link]]
