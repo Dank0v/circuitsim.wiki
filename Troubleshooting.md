@@ -15,9 +15,9 @@ Before each run the mod checks the circuit and reports problems in plain languag
 
 ## ngspice doesn't start
 
-The mod brings its own ngspice for Windows, Linux and macOS (see [[Installation and Setup]]), so this normally only happens when:
+The mod brings its own ngspice for Windows and Linux (see [[Installation and Setup]]), so this normally only happens when:
 
-- **you're on another platform** (e.g. FreeBSD, 32-bit, Linux on RISC-V): the error says the mod has no ngspice for it. Install ngspice and put it on your `PATH`.
+- **you're on another platform** (e.g. macOS, FreeBSD, 32-bit, Linux on RISC-V): the error says the mod has no ngspice for it. Install ngspice and put it on your `PATH`. If the launcher doesn't see your `PATH` (common on macOS, where apps started from the Dock don't get your terminal's `PATH`), set the full path of ngspice as `executable` in `config/circuitsim-common.toml` instead.
 - **`executable` in `config/circuitsim-common.toml` is `"system"` or a path**: that ngspice must exist. Set it back to `"bundled"` to use the mod's own. On Windows the console binary is `ngspice_con.exe`; check it runs from a fresh terminal with `ngspice_con --version`.
 - **the mod couldn't unpack its ngspice** (the error says so and why): usually a full disk, a game folder you can't write to, or an antivirus that removed the file. The mod checks the files before every run and unpacks them again if one is missing or damaged; the folder is `circuitsim/ngspice` in your game folder, or `C:\ProgramData\CircuitSim\ngspice` on Windows when the game folder's path has non-English characters.
 

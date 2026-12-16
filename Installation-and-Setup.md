@@ -6,7 +6,7 @@
 - Minecraft Forge **47.3.0**
 - Java **17**
 
-That's all: ngspice, the simulator the mod runs, comes inside the mod for Windows (x64), Linux (x64 and ARM64) and macOS (Apple Silicon and Intel). On any other system, install [ngspice](https://ngspice.sourceforge.io/) and put `ngspice` on your `PATH`; the mod uses that one instead. (CircuitSim 1.5.0 and older don't bundle ngspice and always need it on `PATH`.)
+That's all: ngspice, the simulator the mod runs, comes inside the mod for Windows (x64) and Linux (x64 and ARM64). On macOS or any other system, install [ngspice](https://ngspice.sourceforge.io/) and put `ngspice` on your `PATH`, or set its full path as `executable` in the [settings](#settings); the mod uses that one instead. (CircuitSim 1.5.0 and older don't bundle ngspice and always need it on `PATH`.)
 
 ## Method 1: Download the release
 
@@ -35,7 +35,7 @@ That's all: ngspice, the simulator the mod runs, comes inside the mod for Window
    ngspice/build-ngspice-unix.sh linux-x86_64 ngspice-dist/linux-x86_64
    ```
 
-   Build Linux binaries on an old distribution so they also run on newer ones. The repository's GitHub Actions workflow builds all five platforms on AlmaLinux 8, macOS and Windows runners and then the jar.
+   Build Linux binaries on an old distribution so they also run on newer ones. The repository's GitHub Actions workflow builds the Linux ones on AlmaLinux 8, fetches the Windows one, and then builds the jar.
 
 4. Build:
 
@@ -48,7 +48,7 @@ That's all: ngspice, the simulator the mod runs, comes inside the mod for Window
 
 5. The compiled jar lands in `build/libs/` (named `circuitsim-x.x.x.jar`). Drop it into your `mods/` folder and launch the game.
 
-`build` runs the tests first; `./gradlew test` runs only them. They compare generated netlists with `src/test/resources/golden/`, simulate in the ngspice of `ngspice-dist/` (skipped when there is none for your platform), and check the server-command rules, packet splitting, the block assets, and that nothing a dedicated server loads reaches client-only code. After an intended change to the netlists, `./gradlew test -PupdateGolden` rewrites the expected files; review that diff before committing it. Add `-PtestOutput` to see what the tests print. The GitHub Actions workflow runs the tests on all five platforms before it builds the jar.
+`build` runs the tests first; `./gradlew test` runs only them. They compare generated netlists with `src/test/resources/golden/`, simulate in the ngspice of `ngspice-dist/` (skipped when there is none for your platform), and check the server-command rules, packet splitting, the block assets, and that nothing a dedicated server loads reaches client-only code. After an intended change to the netlists, `./gradlew test -PupdateGolden` rewrites the expected files; review that diff before committing it. Add `-PtestOutput` to see what the tests print. The GitHub Actions workflow runs the tests on Windows and both Linux platforms before it builds the jar.
 
 ## Where ngspice goes
 
