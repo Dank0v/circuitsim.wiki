@@ -4,6 +4,7 @@
 - [[Installation and Setup]]
 - [[Getting Started]]
 - [[Example World]]
+- [[Multiplayer and Servers]]
 
 **Linux / Flatpak**
 - [[ngspice Not Found on Linux (Flatpak)]]

@@ -6,7 +6,7 @@ CircuitSim is a Minecraft Forge mod for **1.20.1** that lets you build and simul
 
 ## Quick start
 
-1. Install the mod and ngspice — see [[Installation and Setup]].
+1. Install the mod (ngspice comes with it) — see [[Installation and Setup]].
 2. Open the **Circuit Simulator** creative tab and build a circuit — see [[Getting Started]].
 3. Right-click the **Simulate Block**, pick an analysis, and hit **Simulate** — see [[Simulate Block and Analyses]].
 
@@ -15,9 +15,10 @@ The fastest way to explore is the ready-made [[Example World]].
 ## Pages
 
 ### Setup
-- [[Installation and Setup]] — requirements, installing the mod and ngspice
+- [[Installation and Setup]] — requirements, installing the mod, where ngspice goes, settings
 - [[Getting Started]] — building and simulating your first circuit
 - [[Example World]] — pre-built example circuits
+- [[Multiplayer and Servers]] — servers and LAN worlds: who gets which ngspice commands, libraries, cancelling a run
 
 ### Components
 - [[Basic Components]] — resistors, capacitors, inductors, sources, diode, switch, probes
@@ -35,7 +36,7 @@ The fastest way to explore is the ready-made [[Example World]].
 - [[Operating Point Annotation]] — in-world bias-point display on the K key
 
 ### Results & tools
-- [[Graph Screen]] — plots, cursors, FFT, histograms
+- [[Graph Screen]] — plots, cursors, FFT, histograms, CSV export
 - [[Measurement Builder]] — LTspice-style .meas editor
-- [[Model Libraries]] — SKY130 PDK, KiCad mode, LTspice mode, PSpice/HSPICE libs
+- [[Model Libraries]] — SKY130 PDK, KiCad mode, LTspice mode, PSpice/HSPICE libs, the `circuitsim/libs` folder
 - [[Troubleshooting]] — common errors and how to fix them

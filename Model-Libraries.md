@@ -1,6 +1,6 @@
 # Model Libraries
 
-Real device models come from external SPICE libraries. The Simulate Block's **compatibility mode** dropdown tells ngspice how to parse them, and the **`.lib` / `.include` paths** boxes say where they are (one path per line).
+Real device models come from external SPICE libraries. The Simulate Block's **compatibility mode** dropdown tells ngspice how to parse them, and the **`.lib` / `.include` paths** boxes say where they are (one path per line): a full path, or a path inside the [`circuitsim/libs` folder](#the-circuitsimlibs-folder).
 
 | Mode | For |
 |------|-----|
@@ -39,6 +39,18 @@ Reads the installed LTspice's own model collection (auto-discovered under `%LOCA
 
 Any mode with a paths box accepts arbitrary library files — the mod hands them to ngspice with the chosen compatibility translation. Diode/transistor blocks reference models by name; see [[Basic Components]] and [[Transistors and IC Components]].
 
-> **Tip:** libraries are referenced by absolute path. Circuits copied between machines (like some [[Example World]] examples) need their paths updated to the local install.
+## The circuitsim/libs folder
 
-> **On Linux:** paths are case-sensitive (`OPAMP.LIB` ≠ `opamp.lib`), and a Flatpak launcher must be granted access to your library folder. See [[Library Paths on Linux (Flatpak)]].
+Starting a world creates a `circuitsim/libs` folder in the game folder (the server folder on a dedicated server). A path in the paths boxes that isn't a full path names a file in there, in any mode:
+
+```
+opamps/opamp.lib
+sky130A/libs.tech/combined/sky130.lib.spice tt
+```
+
+- **Portable.** A circuit that names its libraries this way simulates on every computer that has the same files in its `circuitsim/libs`, whatever the user name or the operating system. Full paths keep working, but they tie a circuit to one computer: circuits copied between machines (like some [[Example World]] examples) then need their paths updated.
+- **No Flatpak override.** The folder is inside the game folder, which a Flatpak launcher can always read.
+- **Servers.** Players without full access can only include libraries from this folder, and from the folders the server lists in `allowedLibraryDirs`. Put the server's libraries here; see [[Multiplayer and Servers]]. The full paths that KiCad and LTspice modes fill in count as outside it.
+- **Folders inside work.** Use `/` between folder names; Windows accepts it too.
+
+> **On Linux:** paths are case-sensitive (`OPAMP.LIB` ≠ `opamp.lib`), and a Flatpak launcher can't read library folders outside the game folder until you grant access. See [[Library Paths on Linux (Flatpak)]].

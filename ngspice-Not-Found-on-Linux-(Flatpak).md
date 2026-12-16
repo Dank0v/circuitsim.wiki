@@ -1,5 +1,7 @@
 # ngspice Not Found on Linux (Flatpak)
 
+> **Most players don't need this page.** CircuitSim versions after 1.5.0 bring their own ngspice, which runs inside the Flatpak sandbox. This page is for when you run your own ngspice instead: `executable = "system"` or a path in `config/circuitsim-common.toml`, or CircuitSim 1.5.0 and older.
+
 **Symptom:** the Simulate Block reports *"ngspice was not found. Please install ngspice and ensure `ngspice_con.exe` (or `ngspice`) is on your PATH"* — even though `ngspice --version` runs fine in your terminal.
 
 ## Why it happens

@@ -5,7 +5,7 @@
 1. Open the **Circuit Simulator** creative tab — every block of the mod lives there.
 2. Place component blocks and connect them with **Wire** blocks. Wires automatically render as straight / L / T / cross pieces depending on their neighbours, and they know which sides of a component are pins.
 3. Every circuit needs at least one **Ground** block — ngspice requires a 0 V reference node.
-4. Right-click any component to open its configuration GUI. Value fields accept SI suffixes: `1k`, `2.2Meg`, `100n`, `10u`, `5p`, …
+4. Right-click any component to open its configuration GUI. Value fields accept SI suffixes, with or without a unit: `1k`, `2.2Meg`, `100n`, `10u`, `5p`, `4.7kΩ`, `100mV`, …
 5. Place a **Simulate Block** anywhere connected to the circuit (it attaches to wires like any component).
 6. Right-click the Simulate Block, choose an analysis, and press **Simulate**. `.OP` results are printed to chat; AC/DC/TRAN sweeps open in the [[Graph Screen]].
 

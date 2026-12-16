@@ -4,7 +4,7 @@ The repository ships a ready-to-play save in [`example_world/`](https://github.c
 
 ## Loading it
 
-1. Install the mod and ngspice — see [[Installation and Setup]].
+1. Install the mod — see [[Installation and Setup]].
 2. Copy the **`Zaza The Creator`** folder from `example_world/` into your Minecraft `saves/` directory:
    - **Windows:** `%appdata%\.minecraft\saves\`
    - **Linux:** `~/.minecraft/saves/`
@@ -14,4 +14,4 @@ The repository ships a ready-to-play save in [`example_world/`](https://github.c
 
 ## Note on library paths
 
-Some examples use a PDK or external SPICE library and reference `.lib` files by **absolute path**. Those paths point at the machine the world was built on — open the relevant component (or the Simulate Block's `.lib` field) and update the path to your own install before those circuits will simulate. See [[Model Libraries]].
+Some examples use a PDK or external SPICE library and reference `.lib` files by **absolute path**. Those paths point at the machine the world was built on — open the relevant component (or the Simulate Block's `.lib` field) and update the path to your own install before those circuits will simulate. A path inside the game folder's `circuitsim/libs` folder (e.g. `sky130A/libs.tech/combined/sky130.lib.spice tt`) works on every computer that has the library there. See [[Model Libraries]].

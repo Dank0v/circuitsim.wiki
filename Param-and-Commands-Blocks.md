@@ -33,3 +33,26 @@ A multi-line block of **raw ngspice commands** injected verbatim into the netlis
 
 - `meas ... DERIV` is not supported by ngspice despite being documented — use `let d = deriv(sig)` + `meas ... FIND d AT=...` instead (the Measurement Builder's "Slope at point" preset does exactly this).
 - `par('expr')` doesn't work inside `.control` blocks — use `let` lines.
+
+## On a server
+
+ngspice commands can also run programs (`shell`), read scripts (`source`) and write files (`wrdata`, `write`, `>`). The simulation runs on the server, so on a server only players with full access may use them: by default nobody on a dedicated server, and the host in a LAN world (see [[Multiplayer and Servers]]). Everyone else may use these commands in a Commands block:
+
+| Kind | Commands |
+|---|---|
+| Analyses | `run` `op` `ac` `dc` `tran` `noise` `pz` `sens` `tf` `disto` `sp` `pss` |
+| Output to the screen | `print` `echo` `show` `showmod` `display` `listing` `asciiplot` `plot` `fourier` `meas` `measure` `version` `rusage` `inventory` `status` |
+| Vectors and plots | `let` `unlet` `compose` `linearize` `fft` `spec` `psd` `cross` `transpose` `destroy` `setplot` `setscale` `save` `deftype` `settype` `define` `undefine` |
+| Variables and control flow | `set` `unset` `shift` `strcmp` `foreach` `end` `if` `else` `while` `repeat` `dowhile` `break` `continue` `label` `goto` |
+| Changing the circuit | `alter` `altermod` `alterparam` `reset` `remcirc` `setcirc` `option` `options` `setseed` `mc_source` |
+| Stepping | `stop` `resume` `step` `trace` `iplot` `delete` `quit` `exit` |
+
+Also refused:
+
+- `<` and `>` outside `let`, `if`, `while` and `dowhile`: anywhere else ngspice reads them as output redirection into a file.
+- Backquotes: ngspice runs the text inside them as a shell command.
+- A `$variable` that the deck doesn't set itself with `set`, `foreach` or `strcmp`. ngspice's own variables, such as `$curplot`, are refused too.
+- `altermod … file=`, and `file=`, `input_file=` or `state_file=` parameters in the netlist part.
+- `.include` and `.lib` of files outside the server's `circuitsim/libs` (see [[Model Libraries]]).
+
+A refused simulation doesn't start. Its message names the line and the reason, e.g. *"Line 14: 'shell' isn't allowed on this server (only simulation and output commands are)."*

@@ -1,6 +1,6 @@
 # Basic Components
 
-All value fields accept SI suffixes (`k`, `Meg`, `m`, `u`, `n`, `p`, …). Right-click a component to open its edit screen.
+All value fields accept SI prefixes (`f` `p` `n` `u`/`µ` `m` `k` `M`/`Meg` `G` `T`), optionally followed by a unit: `4.7kΩ`, `100mV`, `10mA`, `5mH`, `1MHz`, `2us`. The case of the prefix matters: `m` is milli and `M` is mega (in SPICE itself both mean milli; write `Meg` if you want to be sure). Right-click a component to open its edit screen.
 
 ## Resistor, Capacitor, Inductor
 

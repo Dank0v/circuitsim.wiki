@@ -7,7 +7,14 @@ Single-block packaged devices, each with its own edit screen:
 - **Discrete NMOS / PMOS** — single-block MOSFETs.
 - **Discrete NPN / PNP** — bipolar junction transistors.
 
-Give them a **model name** from one of your libraries (see [[Model Libraries]]). In the `ps`, `ki`, and `lt` compatibility modes the mod scans the included library files and automatically detects whether the name refers to a `.model` card (e.g. an LTspice-style VDMOS power FET) or a `.subckt` macromodel (e.g. KiCad's BJTs) — and emits the correct SPICE instance either way. You don't need to know which kind your library uses.
+Give them a **model name** from one of your libraries (see [[Model Libraries]]), or leave it **empty** for the mod's built-in generic part, which needs no library:
+
+| Block | Built-in model | Behaviour |
+|---|---|---|
+| NPN / PNP | `CS_GENERIC_NPN` / `CS_GENERIC_PNP` | Gummel-Poon BJT, β ≈ 195 / 157 at 2 mA, V<sub>BE</sub> ≈ 0.67 V, Early voltage 100 V / 60 V |
+| NMOS / PMOS | `CS_GENERIC_NMOS` / `CS_GENERIC_PMOS` | 3-pin VDMOS with body diode, threshold ±2 V, K<sub>P</sub> = 0.2 A/V², 60 V; a CMOS inverter made of the pair switches at V<sub>DD</sub>/2 |
+
+With a library, in the `ps`, `ki`, and `lt` compatibility modes the mod scans the included library files and automatically detects whether the name refers to a `.model` card (e.g. an LTspice-style VDMOS power FET) or a `.subckt` macromodel (e.g. KiCad's BJTs) — and emits the correct SPICE instance either way. You don't need to know which kind your library uses.
 
 ## IC / PDK components
 

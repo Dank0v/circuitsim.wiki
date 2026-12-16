@@ -42,3 +42,5 @@ The mode dropdown (`none`, `hsa`, `psa`, `ki`, `lt`) selects how ngspice parses 
 
 - Sweeps from a Param block run inside a single ngspice process where possible, which is much faster than re-launching per value — see [[Param and Commands Blocks]].
 - The Simulate Block keeps its full configuration (per-analysis parameters included) across game reloads.
+- You run one simulation at a time. One that takes longer than 3 seconds shows **Still simulating… [Cancel]** in chat; **[Cancel]** or `/circuitsim cancel` stops it.
+- Model library paths can be relative to the `circuitsim/libs` folder, so a world simulates on other computers too: see [[Model Libraries]].

@@ -20,7 +20,9 @@ Many PSpice/OrCAD library collections ship entirely lowercase (`opamp.lib`, not 
 
 If you launch through a **Flatpak** launcher, the game runs sandboxed and cannot read arbitrary host folders — including wherever you keep your SPICE libraries. Even with the case corrected, ngspice inside the sandbox can't open the file. (See [[ngspice Not Found on Linux (Flatpak)]] for the same restriction applied to the ngspice binary.)
 
-**Fix:** grant the sandbox **read** access to the folder holding your libraries, then fully restart the launcher:
+**Simplest fix:** move or copy the libraries into the `circuitsim/libs` folder of the game folder, which the sandbox can always read, and give the Simulate Block their paths inside it (`opamps/opamp.lib`, `sky130A/libs.tech/combined/sky130.lib.spice tt`). See [Model Libraries](Model-Libraries#the-circuitsimlibs-folder). In Prism, the game folder is `minecraft` inside the folder that the instance's **Folder** button opens. A symbolic link inside `libs` doesn't help: it points outside the sandbox again.
+
+**Or:** grant the sandbox **read** access to the folder holding your libraries, then fully restart the launcher:
 
 ```bash
 flatpak override --user \
